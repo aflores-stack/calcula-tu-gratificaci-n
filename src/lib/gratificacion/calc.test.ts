@@ -15,8 +15,10 @@ describe("gratificación", () => {
   it("EPS aplica 6.75%", () => {
     expect(calcularGratificacion({ ...base, seguro: "eps" }).bonificacion).toBe(101.25);
   });
-  it("asignación familiar suma 10% RMV", () => {
-    expect(calcularGratificacion({ ...base, sueldo: 2500, asignacionFamiliar: true }).gratificacion).toBe(2613);
+  it("asignación familiar suma 10% RMV (S/ 123 con RMV de S/ 1,230)", () => {
+    const r = calcularGratificacion({ ...base, sueldo: 2500, asignacionFamiliar: true });
+    expect(r.asignacion).toBe(123);
+    expect(r.gratificacion).toBe(2623);
   });
   it("ingreso a mitad de mes no cuenta ese mes", () => {
     const r = calcularGratificacion({ ...base, sueldo: 3000, fechaIngreso: "2026-03-15" });

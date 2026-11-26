@@ -7,8 +7,9 @@
 export const LEGAL_CONFIG = {
   lastUpdated: "2026-11-26",
   lastUpdatedLabel: "26 de noviembre de 2026",
-  /** Remuneración Mínima Vital vigente (D.S. 006-2024-TR). Actualizar si cambia. */
-  rmv: 1130,
+  /** Remuneración Mínima Vital vigente desde el 01-10-2026 (D.S. 015-2026-TR, 1.er tramo).
+   *  Un 2.º tramo de S/ 70 la elevará a S/ 1,300 en el 1.er semestre de 2027: actualizar aquí. */
+  rmv: 1230,
   /** Asignación familiar: 10% de la RMV (Ley 25129). */
   asignacionFamiliarRate: 0.1,
   /** Bonificación extraordinaria Ley 30334 = aporte del empleador. */
