@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Calculator, CalendarDays, ChevronDown, ShieldCheck, Menu, X, ArrowRight } from "lucide-react";
+import { Calculator, CalendarDays, ChevronDown, ShieldCheck, ArrowRight } from "lucide-react";
+import { PrestamypeHeader } from "@/components/grat/PrestamypeHeader";
 import { Simulator } from "@/components/grat/Simulator";
 import { FactoringSim } from "@/components/grat/FactoringSim";
 import { FAQS, CASOS } from "@/components/grat/content";
@@ -29,7 +30,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const NAV = [["#simulador", "Simulador"], ["#que-es", "Qué es"], ["#cuando", "Cuándo se paga"], ["#calculo", "Cómo se calcula"], ["#regimen", "Regímenes"], ["#faq", "Preguntas"]];
 const TOC = [["#que-es", "¿Qué es la gratificación?"], ["#cuando", "¿Cuándo se paga?"], ["#calculo", "¿Cómo se calcula?"], ["#conceptos", "Conceptos incluidos"], ["#regimen", "Según el régimen laboral"], ["#asignacion", "Asignación familiar"], ["#bonificacion", "EsSalud o EPS"], ["#casos", "Casos especiales"], ["#diferencias", "Gratificación, CTS y utilidades"], ["#faq", "Preguntas frecuentes"]];
 const AF = LEGAL_CONFIG.rmv * LEGAL_CONFIG.asignacionFamiliarRate;
 
@@ -77,19 +77,10 @@ function Faq({ items }: { items: [string, string][] }) {
 }
 
 function Index() {
-  const [menu, setMenu] = useState(false);
   const [total, setTotal] = useState<number | null>(null);
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-          <a href="https://www.prestamype.com" className="font-display text-xl font-bold text-ink">presta<span className="text-primary">mype</span></a>
-          <nav className="hidden gap-6 text-sm lg:flex">{NAV.map(([h, l]) => <a key={h} href={h} className="text-muted-foreground hover:text-ink">{l}</a>)}</nav>
-          <a href="#simulador" className={cn(btnCls(), "hidden px-5 py-2 lg:inline-flex")}>Calcular</a>
-          <button className="lg:hidden" aria-label="Menú" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
-        </div>
-        {menu && <nav className="border-t border-border bg-card px-4 py-3 lg:hidden">{NAV.map(([h, l]) => <a key={h} href={h} onClick={() => setMenu(false)} className="block py-2.5 text-ink">{l}</a>)}</nav>}
-      </header>
+      <PrestamypeHeader />
 
       <main>
         {/* HERO */}

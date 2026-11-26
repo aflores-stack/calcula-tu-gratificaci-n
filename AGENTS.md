@@ -31,3 +31,4 @@ use the editor.
 
 ## Project rules
 - Gratificación legal parameters (RMV, rates, régimen factors, update date) live only in `src/lib/gratificacion/config.ts`; calculation logic in `calc.ts` stays UI-free and covered by `calc.test.ts` — so annual legal updates touch one file.
+- Keep corporate navigation in the shared PrestamypeHeader component with absolute official-site links; this standalone preview must send visitors to the existing corporate pages, not duplicate them or implement account access.
