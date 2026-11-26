@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Gratificación legal parameters (RMV, rates, régimen factors, update date) live only in `src/lib/gratificacion/config.ts`; calculation logic in `calc.ts` stays UI-free and covered by `calc.test.ts` — so annual legal updates touch one file.
