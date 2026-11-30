@@ -68,6 +68,16 @@
   --color-ink: var(--ink);
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
+  --color-factoring-ink: var(--factoring-ink);
+  --color-factoring-muted: var(--factoring-muted);
+  --color-factoring-border: var(--factoring-border);
+  --color-factoring-action: var(--factoring-action);
+  --color-factoring-action-hover: var(--factoring-action-hover);
+  --color-factoring-soft: var(--factoring-soft);
+  --color-factoring-icon: var(--factoring-icon);
+  --color-factoring-selected: var(--factoring-selected);
+  --color-factoring-footer: var(--factoring-footer);
+  --color-factoring-overlay: var(--factoring-overlay);
   --font-sans: "Inter", system-ui, sans-serif;
   --font-display: "Poppins", system-ui, sans-serif;
   --color-sidebar: var(--sidebar);
@@ -88,6 +98,16 @@
   --ink: oklch(0.3 0.02 230);
   --warning: oklch(0.55 0.14 60);
   --warning-soft: oklch(0.97 0.04 85);
+  --factoring-ink: oklch(0.4 0.065 280);
+  --factoring-muted: oklch(0.6 0.045 280);
+  --factoring-border: oklch(0.85 0.015 280);
+  --factoring-action: oklch(0.64 0.19 250);
+  --factoring-action-hover: oklch(0.57 0.19 250);
+  --factoring-soft: oklch(0.98 0.035 165);
+  --factoring-icon: oklch(0.92 0.12 145);
+  --factoring-selected: oklch(0.97 0.025 235);
+  --factoring-footer: oklch(0.975 0.012 260);
+  --factoring-overlay: oklch(0.4 0.03 265 / 0.25);
   --background: oklch(0.99 0.003 160);
   --foreground: oklch(0.3 0.02 230);
   --card: oklch(1 0 0);
@@ -126,6 +146,16 @@
 
 .dark {
   color-scheme: dark;
+  --factoring-ink: oklch(0.94 0.02 280);
+  --factoring-muted: oklch(0.75 0.025 280);
+  --factoring-border: oklch(0.45 0.03 280);
+  --factoring-action: oklch(0.75 0.14 250);
+  --factoring-action-hover: oklch(0.68 0.14 250);
+  --factoring-soft: oklch(0.3 0.045 165);
+  --factoring-icon: oklch(0.42 0.09 145);
+  --factoring-selected: oklch(0.3 0.04 235);
+  --factoring-footer: oklch(0.26 0.025 260);
+  --factoring-overlay: oklch(0.15 0.02 265 / 0.6);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);

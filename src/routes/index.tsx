@@ -6,7 +6,7 @@ import { Simulator } from "@/components/grat/Simulator";
 import { FactoringSim } from "@/components/grat/FactoringSim";
 import { FAQS, CASOS } from "@/components/grat/content";
 import { btnCls } from "@/components/grat/ui";
-import { LEGAL_CONFIG, FACTORING_CONFIG } from "@/lib/gratificacion/config";
+import { LEGAL_CONFIG } from "@/lib/gratificacion/config";
 import { soles } from "@/lib/gratificacion/calc";
 import { cn } from "@/lib/utils";
 
@@ -250,14 +250,13 @@ function Index() {
 
         {/* CONVERSIÓN */}
         <section className="bg-ink py-14 text-primary-foreground sm:py-20">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-2">
-            <div>
+          <div className="mx-auto max-w-6xl px-4">
+            <div className="max-w-3xl">
               <h2 className="text-3xl font-bold leading-tight text-primary-foreground sm:text-4xl">¿Ya sabes cuánto recibirás? Haz que tu dinero siga creciendo.</h2>
-              <p className="mt-4 text-lg opacity-85">Tu gratificación puede ser una oportunidad para alcanzar nuevas metas financieras. En Prestamype encontrarás alternativas de inversión para rentabilizar tu dinero.</p>
+              <p className="mt-4 text-lg opacity-85">Tu gratificación puede ser una oportunidad para alcanzar nuevas metas financieras. En Prestamype puedes invertir tu gratificación y rentabilizar tu dinero.</p>
               <ul className="mt-6 space-y-2 text-sm opacity-90">{["Retorno estimado hasta 20% anual", "Invierte desde S/ 100", "Facturas registradas en CAVALI", "Proceso 100% online"].map((t) => <li key={t} className="flex gap-2"><ArrowRight className="h-4 w-4 text-brand" />{t}</li>)}</ul>
-              <a href={FACTORING_CONFIG.url} target="_blank" rel="noopener" className={cn(btnCls(), "mt-7")}>Conocer inversión factoring</a>
+              <FactoringSim monto={total} />
             </div>
-            <FactoringSim monto={total} />
           </div>
         </section>
       </main>

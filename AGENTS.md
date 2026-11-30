@@ -34,3 +34,4 @@ use the editor.
 - Keep corporate navigation in the shared PrestamypeHeader component with absolute official-site links; this standalone preview must send visitors to the existing corporate pages, not duplicate them or implement account access.
 
 - Keep the simplified calculator as one form with inline general/small-business comparisons; reuse the legal calculation engine and derive the current payment semester after hydration to avoid server/client date mismatches.
+- Keep factoring in a CTA-triggered accessible side panel, using the official simulator periods and monthly compounding in a tested UI-free helper; registration and contact links stay on official external services to avoid duplicating account or lead collection flows.

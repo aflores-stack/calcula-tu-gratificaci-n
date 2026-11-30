@@ -26,4 +26,8 @@ export const FACTORING_CONFIG = {
   /** Retorno anual estimado referencial publicado por Prestamype ("hasta 20%"). */
   tasaMaxAnual: 0.2,
   minimoSoles: 100,
+  minimoDolares: 25,
+  maximoInversion: 1000000,
+  /** Monthly compounding used by the official factoring simulator. */
+  tasaMensualSimulador: 0.0167,
 } as const;
