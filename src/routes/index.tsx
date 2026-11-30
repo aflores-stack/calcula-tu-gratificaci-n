@@ -12,6 +12,10 @@ import { cn } from "@/lib/utils";
 
 const TITLE = "Gratificación 2026 en Perú: simulador y cálculo | Prestamype";
 const DESC = "Calcula tu gratificación de julio o diciembre con nuestro simulador gratuito. Qué es, cuándo se paga, cómo se calcula, asignación familiar, EsSalud/EPS, MYPE y gratificación trunca.";
+const PREGUNTAS_FRECUENTES = [
+  ...FAQS.filter((_, index) => [0, 1, 2, 5, 9].includes(index)),
+  ...CASOS.filter((_, index) => [0, 1, 5, 9, 10, 11].includes(index)),
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,14 +27,14 @@ export const Route = createFileRoute("/")({
     ],
     links: [{ rel: "canonical", href: "/" }],
     scripts: [
-      { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQS.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }) },
+      { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: PREGUNTAS_FRECUENTES.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }) },
       { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: "Simulador de gratificación Prestamype", applicationCategory: "FinanceApplication", offers: { "@type": "Offer", price: "0", priceCurrency: "PEN" }, dateModified: LEGAL_CONFIG.lastUpdated }) },
     ],
   }),
   component: Index,
 });
 
-const TOC = [["#que-es", "¿Qué es la gratificación?"], ["#cuando", "¿Cuándo se paga?"], ["#calculo", "¿Cómo se calcula?"], ["#conceptos", "Conceptos incluidos"], ["#regimen", "Según el régimen laboral"], ["#asignacion", "Asignación familiar"], ["#bonificacion", "EsSalud o EPS"], ["#casos", "Casos especiales"], ["#diferencias", "Gratificación, CTS y utilidades"], ["#faq", "Preguntas frecuentes"]];
+const TOC = [["#que-es", "¿Qué es la gratificación?"], ["#cuando", "¿Cuándo se paga?"], ["#calculo", "¿Cómo se calcula?"], ["#conceptos", "Conceptos incluidos"], ["#regimen", "Según el régimen laboral"], ["#asignacion", "Asignación familiar"], ["#bonificacion", "EsSalud o EPS"], ["#diferencias", "Gratificación, CTS y utilidades"], ["#faq", "Preguntas frecuentes"]];
 const AF = LEGAL_CONFIG.rmv * LEGAL_CONFIG.asignacionFamiliarRate;
 
 function Section({ id, children, className }: { id: string; children: ReactNode; className?: string }) {
@@ -134,6 +138,16 @@ function Index() {
           </div>
         </section>
 
+        {/* CONVERSIÓN */}
+        <section className="border-t border-border bg-background py-12 sm:py-16">
+          <div className="mx-auto max-w-3xl px-4">
+            <h2 className="text-2xl font-bold leading-tight sm:text-3xl">¿Ya sabes cuánto recibirás? Haz que tu dinero siga creciendo.</h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">Tu gratificación puede ser una oportunidad para alcanzar nuevas metas financieras. En Prestamype puedes invertir tu gratificación y rentabilizar tu dinero.</p>
+            <ul className="mt-6 space-y-2 text-sm text-muted-foreground">{["Retorno estimado hasta 20% anual", "Invierte desde S/ 100", "Facturas registradas en CAVALI", "Proceso 100% online"].map((t) => <li key={t} className="flex gap-2"><ArrowRight className="h-4 w-4 shrink-0 text-brand-dark" />{t}</li>)}</ul>
+            <FactoringSim monto={total} />
+          </div>
+        </section>
+
         <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[240px_1fr]">
           <aside className="hidden lg:block"><nav className="sticky top-24 pt-12" aria-label="Índice"><p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Contenido</p>
             <ul className="mt-3 space-y-2 text-sm">{TOC.map(([h, l]) => <li key={h}><a href={h} className="text-muted-foreground hover:text-primary">{l}</a></li>)}</ul></nav></aside>
@@ -226,11 +240,6 @@ function Index() {
               ]} />
             </Section>
 
-            <Section id="casos">
-              <H2>Casos especiales sobre el pago de la gratificación</H2>
-              <Faq items={CASOS} />
-            </Section>
-
             <Section id="diferencias">
               <H2>¿Cuál es la diferencia entre gratificación, CTS y utilidades?</H2>
               <Table head={["Beneficio", "Cuándo se paga", "Quiénes", "Cálculo", "Finalidad"]} rows={[
@@ -242,23 +251,12 @@ function Index() {
 
             <Section id="faq">
               <H2>Preguntas frecuentes sobre la gratificación en Perú</H2>
-              <Faq items={FAQS} />
+              <Faq items={PREGUNTAS_FRECUENTES} />
               <p className="text-xs">Última actualización: {LEGAL_CONFIG.lastUpdatedLabel}. RMV considerada: S/ {LEGAL_CONFIG.rmv.toLocaleString("es-PE")}. Contenido informativo; no reemplaza asesoría legal.</p>
             </Section>
           </article>
         </div>
 
-        {/* CONVERSIÓN */}
-        <section className="bg-ink py-14 text-primary-foreground sm:py-20">
-          <div className="mx-auto max-w-6xl px-4">
-            <div className="max-w-3xl">
-              <h2 className="text-3xl font-bold leading-tight text-primary-foreground sm:text-4xl">¿Ya sabes cuánto recibirás? Haz que tu dinero siga creciendo.</h2>
-              <p className="mt-4 text-lg opacity-85">Tu gratificación puede ser una oportunidad para alcanzar nuevas metas financieras. En Prestamype puedes invertir tu gratificación y rentabilizar tu dinero.</p>
-              <ul className="mt-6 space-y-2 text-sm opacity-90">{["Retorno estimado hasta 20% anual", "Invierte desde S/ 100", "Facturas registradas en CAVALI", "Proceso 100% online"].map((t) => <li key={t} className="flex gap-2"><ArrowRight className="h-4 w-4 text-brand" />{t}</li>)}</ul>
-              <FactoringSim monto={total} />
-            </div>
-          </div>
-        </section>
       </main>
 
       <footer className="border-t border-border py-8 pb-24 lg:pb-8 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} Prestamype · Información referencial actualizada al {LEGAL_CONFIG.lastUpdatedLabel}</footer>
