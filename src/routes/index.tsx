@@ -251,7 +251,7 @@ function Index() {
             </Section>
 
             <a href="https://www.prestamype.com/invertir-factoring" className="mt-10 block overflow-hidden rounded-2xl border border-border transition hover:shadow-card">
-              <img src={factoringCtaBanner.url} alt="Prestamype: obtén hasta 20% anual invirtiendo en factoring desde S/ 100 o $ 25" width={940} height={250} className="w-full" loading="lazy" />
+              <img src={factoringCtaBanner.url} alt="Obtén hasta 20% anual invirtiendo desde S/ 100 o $ 25. ¡Rentabiliza tu grati invirtiendo en factoring!" width={940} height={250} className="w-full" loading="lazy" />
             </a>
 
             <Section id="faq">

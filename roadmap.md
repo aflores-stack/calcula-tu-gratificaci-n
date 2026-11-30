@@ -7,3 +7,4 @@
 - [x] Move factoring conversion directly below the calculator and switch it to the white/gray visual style.
 - [x] Merge the selected special cases and FAQs into one final frequently asked questions section.
 - [x] Verify section order, selected questions, and factoring panel on desktop and mobile.
+- [x] Edit the factoring banner: add the "grati" phrase, remove the logo and the reason/RUC line.
