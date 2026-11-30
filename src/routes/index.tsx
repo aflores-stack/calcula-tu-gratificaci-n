@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
-import { Calculator, CalendarDays, ChevronDown, ShieldCheck, ArrowRight } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Calculator, CalendarDays, ChevronDown, ArrowRight } from "lucide-react";
 import { PrestamypeHeader } from "@/components/grat/PrestamypeHeader";
 import { Simulator } from "@/components/grat/Simulator";
 import { FactoringSim } from "@/components/grat/FactoringSim";
@@ -78,6 +78,14 @@ function Faq({ items }: { items: [string, string][] }) {
 
 function Index() {
   const [total, setTotal] = useState<number | null>(null);
+  const [simulatorVisible, setSimulatorVisible] = useState(false);
+  useEffect(() => {
+    const simulator = document.getElementById("simulador");
+    if (!simulator) return;
+    const observer = new IntersectionObserver(([entry]) => setSimulatorVisible(entry?.isIntersecting ?? false));
+    observer.observe(simulator);
+    return () => observer.disconnect();
+  }, []);
   return (
     <div className="min-h-screen">
       <PrestamypeHeader />
@@ -87,7 +95,6 @@ function Index() {
         <section className="bg-hero">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr]">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-secondary-foreground"><ShieldCheck className="h-4 w-4" />Actualizado al {LEGAL_CONFIG.lastUpdatedLabel}</p>
               <h1 className="mt-4 text-3xl font-bold leading-tight sm:text-5xl">Gratificación en Perú: calcula cuánto te corresponde recibir</h1>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">Conoce cuándo se paga la gratificación, cómo se calcula y cuánto dinero recibirás en julio o diciembre. Utiliza nuestro simulador gratuito y descubre cuánto te corresponde según tu sueldo y régimen laboral.</p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -122,8 +129,8 @@ function Index() {
         <section id="simulador" className="bg-muted py-12 sm:py-16">
           <div className="mx-auto max-w-3xl px-4">
             <h2 className="text-center text-2xl font-bold sm:text-4xl">¿Cuánto recibirás de gratificación?</h2>
-            <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">Ingresa tus datos laborales y calcula cuánto te corresponde recibir de gratificación. Nuestro simulador considera tu sueldo, tiempo trabajado, asignación familiar, régimen laboral y otros factores.</p>
-            <div className="mt-8 rounded-3xl bg-card p-5 shadow-card sm:p-8"><Simulator onResult={setTotal} /></div>
+            <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">Calcula tu gratificación con tu sueldo, asignación familiar, seguro y fecha de ingreso. Compara cuánto recibirías en el régimen general y en una pequeña empresa.</p>
+            <div className="mt-6 rounded-lg bg-card p-5 shadow-card sm:p-6"><Simulator onResult={setTotal} /></div>
           </div>
         </section>
 
@@ -257,7 +264,7 @@ function Index() {
 
       <footer className="border-t border-border py-8 pb-24 lg:pb-8 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} Prestamype · Información referencial actualizada al {LEGAL_CONFIG.lastUpdatedLabel}</footer>
 
-      <a href="#simulador" className={cn(btnCls(), "fixed bottom-4 left-4 right-4 z-30 lg:hidden")}><Calculator className="h-4 w-4" />Calcular mi gratificación</a>
+      {!simulatorVisible && <a href="#simulador" className={cn(btnCls(), "fixed bottom-4 left-4 right-4 z-30 lg:hidden")}><Calculator className="h-4 w-4" />Calcular mi gratificación</a>}
     </div>
   );
 }

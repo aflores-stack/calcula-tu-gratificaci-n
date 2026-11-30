@@ -38,4 +38,23 @@ describe("gratificación", () => {
     expect(r.mesesComputables).toBe(3);
     expect(r.trunca).toBe(true);
   });
+  it("compara ambos regímenes con sueldo de 2500 y asignación de 123", () => {
+    const input = { ...base, sueldo: 2500, asignacionFamiliar: true };
+    const general = calcularGratificacion(input);
+    const pequena = calcularGratificacion({ ...input, regimen: "pequena" });
+    expect(general.asignacion).toBe(123);
+    expect(general.total).toBe(2859.07);
+    expect(pequena.gratificacion).toBe(1311.5);
+    expect(pequena.bonificacion).toBe(118.04);
+    expect(pequena.total).toBe(1429.54);
+  });
+  it("compara ambos regímenes con EPS y tres meses completos por ingreso", () => {
+    const input: GratInput = { ...base, sueldo: 3000, seguro: "eps", fechaIngreso: "2026-03-15" };
+    const general = calcularGratificacion(input);
+    const pequena = calcularGratificacion({ ...input, regimen: "pequena" });
+    expect(general.mesesComputables).toBe(3);
+    expect(general.total).toBe(1601.25);
+    expect(pequena.mesesComputables).toBe(3);
+    expect(pequena.total).toBe(800.63);
+  });
 });
