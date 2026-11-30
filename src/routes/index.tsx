@@ -8,6 +8,7 @@ import { FAQS, CASOS } from "@/components/grat/content";
 import { btnCls } from "@/components/grat/ui";
 import { LEGAL_CONFIG } from "@/lib/gratificacion/config";
 import { soles } from "@/lib/gratificacion/calc";
+import factoringCtaBanner from "@/assets/factoring-cta-banner.webp.asset.json";
 import { cn } from "@/lib/utils";
 
 const TITLE = "Gratificación 2026 en Perú: simulador y cálculo | Prestamype";
@@ -248,6 +249,10 @@ function Index() {
                 ["Utilidades", "Dentro de los 30 días tras la declaración de renta (hasta abril-mayo)", "Empresas con más de 20 trabajadores y con renta", "Porcentaje de la renta según actividad (5% a 10%)", "Participar en las ganancias de la empresa"],
               ]} />
             </Section>
+
+            <a href="https://www.prestamype.com/invertir-factoring" className="mt-10 block overflow-hidden rounded-2xl border border-border transition hover:shadow-card">
+              <img src={factoringCtaBanner.url} alt="Prestamype: obtén hasta 20% anual invirtiendo en factoring desde S/ 100 o $ 25" width={940} height={250} className="w-full" loading="lazy" />
+            </a>
 
             <Section id="faq">
               <H2>Preguntas frecuentes sobre la gratificación en Perú</H2>
