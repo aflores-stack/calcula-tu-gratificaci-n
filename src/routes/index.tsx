@@ -252,14 +252,13 @@ function Index() {
             <Section id="faq">
               <H2>Preguntas frecuentes sobre la gratificación en Perú</H2>
               <Faq items={PREGUNTAS_FRECUENTES} />
-              <p className="text-xs">Última actualización: {LEGAL_CONFIG.lastUpdatedLabel}. RMV considerada: S/ {LEGAL_CONFIG.rmv.toLocaleString("es-PE")}. Contenido informativo; no reemplaza asesoría legal.</p>
             </Section>
           </article>
         </div>
 
       </main>
 
-      <footer className="border-t border-border py-8 pb-24 lg:pb-8 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} Prestamype · Información referencial actualizada al {LEGAL_CONFIG.lastUpdatedLabel}</footer>
+      <footer className="border-t border-border py-8 pb-24 lg:pb-8 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} Prestamype</footer>
 
       {!simulatorVisible && <a href="#simulador" className={cn(btnCls(), "fixed bottom-4 left-4 right-4 z-30 lg:hidden")}><Calculator className="h-4 w-4" />Calcular mi gratificación</a>}
     </div>
