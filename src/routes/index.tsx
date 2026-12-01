@@ -8,7 +8,8 @@ import { FAQS, CASOS } from "@/components/grat/content";
 import { btnCls } from "@/components/grat/ui";
 import { LEGAL_CONFIG } from "@/lib/gratificacion/config";
 import { soles } from "@/lib/gratificacion/calc";
-import factoringCtaBanner from "@/assets/factoring-cta-banner.webp.asset.json";
+import factoringConversionBanner from "@/assets/invertir-factoring-gratificacion.png.asset.json";
+import factoringCtaBanner from "@/assets/invertir-gratificacion-factoring.png.asset.json";
 import { cn } from "@/lib/utils";
 
 const TITLE = "Gratificación 2026 en Perú: simulador y cálculo | Prestamype";
@@ -140,15 +141,19 @@ function Index() {
         </section>
 
         {/* CONVERSIÓN */}
-        <section className="border-t border-border bg-background py-12 sm:py-16">
+        <section className="border-t border-border bg-card py-12 sm:py-16">
           <div className="mx-auto max-w-3xl px-4">
-            <h2 className="text-2xl font-bold leading-tight sm:text-3xl">¿Ya sabes cuánto recibirás? Haz que tu dinero siga creciendo.</h2>
+            <h2 className="text-2xl font-bold leading-tight sm:text-3xl">¿Ya sabes cuánto recibirás? Haz que tu dinero siga creciendo hasta <span className="text-brand-dark">20% anual</span></h2>
             <p className="mt-4 leading-relaxed text-muted-foreground">Tu gratificación puede ser una oportunidad para alcanzar nuevas metas financieras. En Prestamype puedes invertir tu gratificación y rentabilizar tu dinero.</p>
-            <ul className="mt-6 space-y-2 text-sm text-muted-foreground">{["Retorno estimado hasta 20% anual", "Invierte desde S/ 100", "Facturas registradas en CAVALI", "Proceso 100% online"].map((t) => <li key={t} className="flex gap-2"><ArrowRight className="h-4 w-4 shrink-0 text-brand-dark" />{t}</li>)}</ul>
+            <ul className="mt-6 space-y-2 text-sm text-muted-foreground">{["Invierte desde S/ 100 o $25", "Plazos de pago desde 15 hasta 180 días", "Proceso 100% online"].map((t) => <li key={t} className="flex gap-2"><ArrowRight className="h-4 w-4 shrink-0 text-brand-dark" />{t}</li>)}</ul>
             <FactoringSim monto={total} />
           </div>
+          <a href="https://www.prestamype.com/invertir-factoring" className="mx-auto mt-8 block max-w-[940px] px-4">
+            <img src={factoringConversionBanner.url} alt="Invierte tu grati en factoring y hazla crecer hasta 20% anual. Desde S/ 100 o $25, plazos de 15 a 180 días y 100% online. Invierte aquí." width={940} height={250} className="w-full rounded-lg" loading="lazy" />
+          </a>
         </section>
 
+        <div className="border-t border-border bg-muted">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[240px_1fr]">
           <aside className="hidden lg:block"><nav className="sticky top-24 pt-12" aria-label="Índice"><p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Contenido</p>
             <ul className="mt-3 space-y-2 text-sm">{TOC.map(([h, l]) => <li key={h}><a href={h} className="text-muted-foreground hover:text-primary">{l}</a></li>)}</ul></nav></aside>
@@ -251,7 +256,7 @@ function Index() {
             </Section>
 
             <a href="https://www.prestamype.com/invertir-factoring" className="mt-10 block overflow-hidden rounded-2xl border border-border transition hover:shadow-card">
-              <img src={factoringCtaBanner.url} alt="Obtén hasta 20% anual invirtiendo desde S/ 100 o $ 25. ¡Rentabiliza tu grati invirtiendo en factoring!" width={940} height={250} className="w-full" loading="lazy" />
+              <img src={factoringCtaBanner.url} alt="Obtén hasta 20% anual invirtiendo desde S/ 100 o $25. ¡Rentabiliza tu gratificación invirtiendo en factoring! Invierte aquí." width={940} height={250} className="w-full" loading="lazy" />
             </a>
 
             <Section id="faq">
@@ -259,6 +264,7 @@ function Index() {
               <Faq items={PREGUNTAS_FRECUENTES} />
             </Section>
           </article>
+        </div>
         </div>
 
       </main>
